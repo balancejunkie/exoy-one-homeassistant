@@ -1,0 +1,1551 @@
+{
+  "type": "panel",
+  "path": "exoy",
+  "title": "Exoy",
+  "icon": "mdi:space-invaders",
+  "visible": false,
+  "cards": [
+    {
+      "type": "vertical-stack",
+      "cards": [
+        {
+          "type": "custom:mushroom-template-card",
+          "primary": "Exoy ONE",
+          "secondary": "{% if is_state('switch.exoy_lamp', 'on') %}On{% else %}Off{% endif %}",
+          "icon": "mdi:space-invaders",
+          "icon_color": "{% if is_state('switch.exoy_lamp', 'on') %}purple{% else %}grey{% endif %}",
+          "tap_action": {
+            "action": "call-service",
+            "service": "rest_command.exoy_set_power",
+            "service_data": {
+              "value": "{% if is_state('switch.exoy_lamp', 'on') %}0{% else %}1{% endif %}"
+            }
+          }
+        },
+        {
+          "type": "horizontal-stack",
+          "cards": [
+            {
+              "type": "custom:mushroom-number-card",
+              "entity": "input_number.exoy_brightness",
+              "name": "Brightness",
+              "layout": "horizontal",
+              "fill_container": true,
+              "display_mode": "slider"
+            },
+            {
+              "type": "custom:mushroom-number-card",
+              "entity": "input_number.exoy_speed",
+              "name": "Speed",
+              "layout": "horizontal",
+              "fill_container": true,
+              "display_mode": "slider"
+            }
+          ]
+        },
+        {
+          "type": "horizontal-stack",
+          "cards": [
+            {
+              "type": "custom:mushroom-template-card",
+              "primary": "Music",
+              "icon": "mdi:music",
+              "icon_color": "cyan",
+              "layout": "vertical",
+              "tap_action": {
+                "action": "call-service",
+                "service": "rest_command.exoy_set_music_sync",
+                "service_data": {
+                  "value": "1"
+                }
+              }
+            },
+            {
+              "type": "custom:mushroom-template-card",
+              "primary": "Auto",
+              "icon": "mdi:auto-fix",
+              "icon_color": "amber",
+              "layout": "vertical",
+              "tap_action": {
+                "action": "call-service",
+                "service": "rest_command.exoy_set_auto_change",
+                "service_data": {
+                  "value": "1"
+                }
+              }
+            },
+            {
+              "type": "custom:mushroom-template-card",
+              "primary": "Scene",
+              "icon": "mdi:creation",
+              "icon_color": "pink",
+              "layout": "vertical",
+              "tap_action": {
+                "action": "call-service",
+                "service": "rest_command.exoy_set_scene_gen",
+                "service_data": {
+                  "value": "1"
+                }
+              }
+            },
+            {
+              "type": "custom:mushroom-template-card",
+              "primary": "Relay",
+              "icon": "mdi:power-plug",
+              "icon_color": "{% if is_state('switch.sonoff_exoy_relay', 'on') %}green{% else %}red{% endif %}",
+              "layout": "vertical",
+              "tap_action": {
+                "action": "call-service",
+                "service": "switch.toggle",
+                "service_data": {
+                  "entity_id": "switch.sonoff_exoy_relay"
+                }
+              }
+            },
+            {
+              "type": "custom:mushroom-template-card",
+              "primary": "Back",
+              "icon": "mdi:arrow-left",
+              "icon_color": "grey",
+              "layout": "vertical",
+              "tap_action": {
+                "action": "navigate",
+                "navigation_path": "/lovelace/default_view"
+              }
+            }
+          ]
+        },
+        {
+          "type": "horizontal-stack",
+          "cards": [
+            {
+              "type": "custom:mushroom-template-card",
+              "primary": "Rave",
+              "icon": "mdi:flash",
+              "icon_color": "{% if is_state('input_select.exoy_pack', 'Rave') %}red{% else %}grey{% endif %}",
+              "layout": "vertical",
+              "tap_action": {
+                "action": "call-service",
+                "service": "input_select.select_option",
+                "service_data": {
+                  "entity_id": "input_select.exoy_pack",
+                  "option": "Rave"
+                }
+              }
+            },
+            {
+              "type": "custom:mushroom-template-card",
+              "primary": "Party",
+              "icon": "mdi:party-popper",
+              "icon_color": "{% if is_state('input_select.exoy_pack', 'Party') %}pink{% else %}grey{% endif %}",
+              "layout": "vertical",
+              "tap_action": {
+                "action": "call-service",
+                "service": "input_select.select_option",
+                "service_data": {
+                  "entity_id": "input_select.exoy_pack",
+                  "option": "Party"
+                }
+              }
+            },
+            {
+              "type": "custom:mushroom-template-card",
+              "primary": "Chill",
+              "icon": "mdi:snowflake",
+              "icon_color": "{% if is_state('input_select.exoy_pack', 'Chill') %}cyan{% else %}grey{% endif %}",
+              "layout": "vertical",
+              "tap_action": {
+                "action": "call-service",
+                "service": "input_select.select_option",
+                "service_data": {
+                  "entity_id": "input_select.exoy_pack",
+                  "option": "Chill"
+                }
+              }
+            },
+            {
+              "type": "custom:mushroom-template-card",
+              "primary": "Mood",
+              "icon": "mdi:emoticon-cool",
+              "icon_color": "{% if is_state('input_select.exoy_pack', 'Mood') %}purple{% else %}grey{% endif %}",
+              "layout": "vertical",
+              "tap_action": {
+                "action": "call-service",
+                "service": "input_select.select_option",
+                "service_data": {
+                  "entity_id": "input_select.exoy_pack",
+                  "option": "Mood"
+                }
+              }
+            },
+            {
+              "type": "custom:mushroom-template-card",
+              "primary": "Genre",
+              "icon": "mdi:music-note",
+              "icon_color": "{% if is_state('input_select.exoy_pack', 'Genre') %}amber{% else %}grey{% endif %}",
+              "layout": "vertical",
+              "tap_action": {
+                "action": "call-service",
+                "service": "input_select.select_option",
+                "service_data": {
+                  "entity_id": "input_select.exoy_pack",
+                  "option": "Genre"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "horizontal-stack",
+          "cards": [
+            {
+              "type": "custom:mushroom-template-card",
+              "primary": "Themes",
+              "icon": "mdi:palette",
+              "icon_color": "{% if is_state('input_select.exoy_pack', 'Themes') %}teal{% else %}grey{% endif %}",
+              "layout": "vertical",
+              "tap_action": {
+                "action": "call-service",
+                "service": "input_select.select_option",
+                "service_data": {
+                  "entity_id": "input_select.exoy_pack",
+                  "option": "Themes"
+                }
+              }
+            },
+            {
+              "type": "custom:mushroom-template-card",
+              "primary": "Nature",
+              "icon": "mdi:leaf",
+              "icon_color": "{% if is_state('input_select.exoy_pack', 'Nature') %}green{% else %}grey{% endif %}",
+              "layout": "vertical",
+              "tap_action": {
+                "action": "call-service",
+                "service": "input_select.select_option",
+                "service_data": {
+                  "entity_id": "input_select.exoy_pack",
+                  "option": "Nature"
+                }
+              }
+            },
+            {
+              "type": "custom:mushroom-template-card",
+              "primary": "Cosmic",
+              "icon": "mdi:star-shooting",
+              "icon_color": "{% if is_state('input_select.exoy_pack', 'Cosmic') %}deep-purple{% else %}grey{% endif %}",
+              "layout": "vertical",
+              "tap_action": {
+                "action": "call-service",
+                "service": "input_select.select_option",
+                "service_data": {
+                  "entity_id": "input_select.exoy_pack",
+                  "option": "Cosmic"
+                }
+              }
+            },
+            {
+              "type": "custom:mushroom-template-card",
+              "primary": "Background",
+              "icon": "mdi:image",
+              "icon_color": "{% if is_state('input_select.exoy_pack', 'Background') %}orange{% else %}grey{% endif %}",
+              "layout": "vertical",
+              "tap_action": {
+                "action": "call-service",
+                "service": "input_select.select_option",
+                "service_data": {
+                  "entity_id": "input_select.exoy_pack",
+                  "option": "Background"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "custom:mushroom-title-card",
+          "title": "Modes"
+        },
+        {
+          "type": "conditional",
+          "conditions": [
+            {
+              "entity": "input_select.exoy_pack",
+              "state": "Rave"
+            }
+          ],
+          "card": {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Beats Burst",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '0') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "0"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Laser Lash",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '1') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "1"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Electric Ave",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '2') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "2"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Hypnosis",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '3') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "3"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Glow Groove",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '4') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "4"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Whirling Spectrum",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '5') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "5"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Rainbow Rumble",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '6') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "6"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "conditional",
+          "conditions": [
+            {
+              "entity": "input_select.exoy_pack",
+              "state": "Party"
+            }
+          ],
+          "card": {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Dance Floor",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '0') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "0"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Rhythm Run",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '1') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "1"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Pop Party",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '2') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "2"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Funky Flash",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '3') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "3"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Jubulo",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '4') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "4"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Gloze",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '5') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "5"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Color Rush",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '6') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "6"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Confetti",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '7') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "7"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Rising Rhythm",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '8') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "8"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Pulse Peaks",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '9') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "9"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Beat Orbit",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '10') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "10"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "conditional",
+          "conditions": [
+            {
+              "entity": "input_select.exoy_pack",
+              "state": "Chill"
+            }
+          ],
+          "card": {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Soothing Sound",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '0') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "0"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Euphoria",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '1') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "1"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Dreamscape",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '2') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "2"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Serene Symphony",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '3') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "3"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Svelte",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '4') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "4"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Tranquilo",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '5') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "5"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "conditional",
+          "conditions": [
+            {
+              "entity": "input_select.exoy_pack",
+              "state": "Mood"
+            }
+          ],
+          "card": {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Mood Swing",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '0') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "0"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Emotional Express",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '1') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "1"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Feeling Flow",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '2') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "2"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Zenith",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '3') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "3"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Nimbus",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '4') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "4"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "conditional",
+          "conditions": [
+            {
+              "entity": "input_select.exoy_pack",
+              "state": "Genre"
+            }
+          ],
+          "card": {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Rockin Rhythms",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '0') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "0"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Jazz Live",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '1') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "1"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Hip Hop Hues",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '2') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "2"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Country Crescendo",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '3') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "3"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "EDM Flow",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '4') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "4"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Hardstyle Beats",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '5') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "5"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "conditional",
+          "conditions": [
+            {
+              "entity": "input_select.exoy_pack",
+              "state": "Themes"
+            }
+          ],
+          "card": {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Cosmic Carnival",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '0') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "0"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Summer Breeze",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '1') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "1"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Desert Miracle",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '2') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "2"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Winter Wonderland",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '3') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "3"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Underwater Oasis",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '4') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "4"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Rainbow Ripple",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '5') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "5"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Error",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '6') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "6"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Matrix",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '7') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "7"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Beating Heart",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '8') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "8"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "conditional",
+          "conditions": [
+            {
+              "entity": "input_select.exoy_pack",
+              "state": "Nature"
+            }
+          ],
+          "card": {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Wildfire",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '0') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "0"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Thunderstorm",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '1') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "1"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Aurora",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '2') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "2"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Rainbow Reflect",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '3') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "3"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Bloom",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '4') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "4"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Celestial",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '5') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "5"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Ebb & Flow",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '6') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "6"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Majestic",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '7') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "7"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Whirlwind",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '8') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "8"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Lightning",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '9') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "9"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Snowstorm",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '10') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "10"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "conditional",
+          "conditions": [
+            {
+              "entity": "input_select.exoy_pack",
+              "state": "Cosmic"
+            }
+          ],
+          "card": {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Galaxy",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '0') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "0"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Cosmic Dust",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '1') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "1"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Solar Flare",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '2') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "2"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Sabre Fight",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '3') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "3"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Black Hole",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '4') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "4"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Meteor",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '5') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "5"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Astro",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '6') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "6"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Super Nova",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '7') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "7"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "conditional",
+          "conditions": [
+            {
+              "entity": "input_select.exoy_pack",
+              "state": "Background"
+            }
+          ],
+          "card": {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Ambient Aura",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '0') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "0"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Twilight",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '1') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "1"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Dawn",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '2') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "2"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Custom Hue",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '3') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "3"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Color Carousel",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '4') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "4"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Shimmer",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '5') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "5"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-template-card",
+                    "primary": "Whisper",
+                    "icon": "mdi:play-circle",
+                    "icon_color": "{% if is_state('input_select.exoy_mode', '6') %}cyan{% else %}grey{% endif %}",
+                    "layout": "vertical",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "input_select.select_option",
+                      "service_data": {
+                        "entity_id": "input_select.exoy_mode",
+                        "option": "6"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

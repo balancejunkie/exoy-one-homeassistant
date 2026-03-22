@@ -1,0 +1,57 @@
+# Exoy ONE - Automations
+# Append these to your existing automations.yaml
+# These sync HA input helpers with the Exoy ONE REST API
+
+- id: exoy_pack_changed
+  alias: "Exoy Pack Changed"
+  mode: single
+  max_exceeded: silent
+  triggers:
+    - trigger: state
+      entity_id: input_select.exoy_pack
+  actions:
+    - action: rest_command.exoy_set_pack
+      data:
+        value: >
+          {% set map = {"Rave": 0, "Party": 1, "Chill": 2, "Mood": 3, "Genre": 4, "Themes": 5, "Nature": 6, "Cosmic": 7, "Background": 8} %}
+          {{ map.get(states('input_select.exoy_pack'), 8) }}
+      continue_on_error: true
+
+- id: exoy_mode_changed
+  alias: "Exoy Mode Changed"
+  mode: single
+  max_exceeded: silent
+  triggers:
+    - trigger: state
+      entity_id: input_select.exoy_mode
+  actions:
+    - action: rest_command.exoy_set_mode
+      data:
+        value: "{{ states('input_select.exoy_mode') }}"
+      continue_on_error: true
+
+- id: exoy_brightness_changed
+  alias: "Exoy Brightness Changed"
+  mode: single
+  max_exceeded: silent
+  triggers:
+    - trigger: state
+      entity_id: input_number.exoy_brightness
+  actions:
+    - action: rest_command.exoy_set_brightness
+      data:
+        value: "{{ states('input_number.exoy_brightness') | int }}"
+      continue_on_error: true
+
+- id: exoy_speed_changed
+  alias: "Exoy Speed Changed"
+  mode: single
+  max_exceeded: silent
+  triggers:
+    - trigger: state
+      entity_id: input_number.exoy_speed
+  actions:
+    - action: rest_command.exoy_set_speed
+      data:
+        value: "{{ states('input_number.exoy_speed') | int }}"
+      continue_on_error: true
